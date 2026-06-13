@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB Consultoria & Social Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0d0d0d; color: #e8e0d0; font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.7; }
+  section { padding: 80px 24px; max-width: 700px; margin: 0 auto; }
+  .divider { width: 40px; height: 1px; background: #C9A96E; margin: 20px auto; }
+  .tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #C9A96E; display: block; text-align: center; }
+  .btn { display: inline-block; background: #C9A96E; color: #0d0d0d; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 1px; padding: 16px 40px; text-decoration: none; cursor: pointer; border: none; transition: background 0.2s; }
+  .btn:hover { background: #b8945a; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; }
+  .hero { text-align: center; padding-top: 100px; padding-bottom: 80px; border-bottom: 1px solid #1a1a1a; }
+  .logo-mark { font-family: 'Playfair Display', serif; font-size: 12px; letter-spacing: 4px; color: #C9A96E; text-transform: uppercase; display: block; margin-bottom: 40px; }
+  .hero h1 { font-size: clamp(28px, 4.5vw, 46px); color: #f0e8d8; line-height: 1.3; margin-bottom: 24px; }
+  .hero p { font-size: 16px; color: #907860; max-width: 460px; margin: 0 auto 40px; line-height: 1.8; }
+  .pain { border-bottom: 1px solid #1a1a1a; text-align: center; }
+  .pain h2 { font-size: 26px; color: #f0e8d8; margin-bottom: 16px; line-height: 1.4; }
+  .pain .intro { font-size: 16px; color: #907860; max-width: 520px; margin: 0 auto 48px; line-height: 1.8; }
+  .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; }
+  .pain-item { background: #111; padding: 28px 22px; text-align: left; border-left: 2px solid #1e1e1e; }
+  .pain-item.active { border-left-color: #C9A96E; }
+  .pain-item strong { font-size: 14px; font-weight: 500; color: #d4c4a8; display: block; margin-bottom: 8px; }
+  .pain-item p { font-size: 13px; color: #6a5a48; line-height: 1.6; }
+  .belief { border-bottom: 1px solid #1a1a1a; }
+  .belief-inner { text-align: center; }
+  .belief h2 { font-size: 26px; color: #f0e8d8; margin-bottom: 16px; line-height: 1.4; }
+  .belief .intro { font-size: 16px; color: #907860; max-width: 540px; margin: 0 auto 48px; line-height: 1.8; }
+  .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2px; margin-bottom: 40px; }
+  .data-card { background: #111; padding: 28px 20px; text-align: center; }
+  .data-num { font-family: 'Playfair Display', serif; font-size: 36px; color: #C9A96E; display: block; line-height: 1; margin-bottom: 10px; }
+  .data-label { font-size: 12px; color: #6a5a48; line-height: 1.5; }
+  .data-source { font-size: 10px; color: #3a2a18; margin-top: 6px; display: block; }
+  .belief-text { background: #0f0f0f; border: 1px solid #1e1e1e; border-left: 3px solid #C9A96E; padding: 28px; text-align: left; }
+  .belief-text p { font-size: 15px; color: #907860; line-height: 1.9; }
+  .belief-text strong { color: #d4c4a8; font-weight: 500; }
+  .method { border-bottom: 1px solid #1a1a1a; text-align: center; }
+  .method h2 { font-size: 26px; color: #f0e8d8; margin-bottom: 16px; line-height: 1.4; }
+  .method .intro { font-size: 16px; color: #907860; max-width: 520px; margin: 0 auto 48px; line-height: 1.8; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; }
+  .step { background: #111; padding: 24px 20px; text-align: left; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 28px; color: #1e1a12; display: block; margin-bottom: 10px; }
+  .step h3 { font-size: 12px; font-weight: 500; color: #C9A96E; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .step p { font-size: 12px; color: #6a5a48; line-height: 1.6; }
+  .plans { border-bottom: 1px solid #1a1a1a; text-align: center; }
+  .plans h2 { font-size: 26px; color: #f0e8d8; margin-bottom: 16px; }
+  .plans .intro { font-size: 16px; color: #907860; max-width: 460px; margin: 0 auto 48px; line-height: 1.8; }
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; margin-bottom: 16px; }
+  .plan { background: #111; padding: 36px 28px; text-align: left; }
+  .plan.top { background: #130f08; border-top: 2px solid #C9A96E; }
+  .plan-label { font-size: 10px; letter-spacing: 2px; color: #C9A96E; text-transform: uppercase; margin-bottom: 16px; display: block; }
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 20px; color: #f0e8d8; margin-bottom: 12px; }
+  .plan-price { font-size: 34px; font-weight: 300; color: #C9A96E; }
+  .plan-price span { font-size: 13px; color: #6a5a48; }
+  .plan-setup { font-size: 12px; color: #4a3a28; margin-bottom: 24px; margin-top: 4px; }
+  .plan-line { height: 1px; background: #1e1e1e; margin-bottom: 20px; }
+  .plan-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .dot { width: 4px; height: 4px; background: #C9A96E; border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
+  .plan-item p { font-size: 13px; color: #806850; line-height: 1.5; }
+  .discount { background: #0f0f0f; border: 1px solid #1e1e1e; padding: 14px 20px; font-size: 13px; color: #6a5a48; text-align: center; }
+  .discount strong { color: #C9A96E; font-weight: 500; }
+  .cta-final { text-align: center; border-bottom: 1px solid #1a1a1a; }
+  .cta-final h2 { font-size: 28px; color: #f0e8d8; margin-bottom: 16px; line-height: 1.4; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-final p { font-size: 15px; color: #907860; max-width: 400px; margin: 0 auto 36px; line-height: 1.8; }
+  .cta-note { font-size: 12px; color: #4a3a28; margin-top: 16px; }
+  footer { padding: 32px 24px; text-align: center; }
+  footer p { font-size: 11px; color: #2a2010; letter-spacing: 2px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="logo-mark">JB Consultoria & Social Media</span>
+  <h1>Já sei o que passa pela sua cabeça quando pensa em contratar um serviço de marketing digital.</h1>
+  <p>"Será que vale mesmo? Vou gastar e não ver retorno? Isso não é para o meu tipo de negócio..."</p>
+  <a href="https://wa.me/5588921823806?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20gest%C3%A3o%20de%20redes%20sociais" class="btn">Quero entender como funciona</a>
+</section>
+
+<section class="pain">
+  <span class="tag">O que você sente</span>
+  <div class="divider"></div>
+  <h2>Faz sentido ter essa dúvida. A maioria dos negócios sente o mesmo.</h2>
+  <p class="intro">Você tem um negócio que funciona, atende bem, entrega resultado. Mas quando o assunto é presença digital, algo trava. E não é por falta de vontade.</p>
+  <div class="pain-grid">
+    <div class="pain-item active">
+      <strong>Sem tempo para conteúdo</strong>
+      <p>O dia a dia consome tudo. As redes ficam sempre para depois, e o "depois" nunca chega.</p>
+    </div>
+    <div class="pain-item">
+      <strong>Presença que some</strong>
+      <p>Você posta quando lembra, para por semanas, a audiência esfria e começa tudo do zero de novo.</p>
+    </div>
+    <div class="pain-item">
+      <strong>Sem saber o que funciona</strong>
+      <p>Você tenta, não vê resultado, acha que não é para o seu tipo de negócio e acaba desistindo.</p>
+    </div>
+    <div class="pain-item">
+      <strong>Concorrência aparecendo mais</strong>
+      <p>Quem busca pelo que você oferece encontra o concorrente primeiro, porque ele está presente e você não.</p>
+    </div>
+  </div>
+</section>
+
+<section class="belief">
+  <div class="belief-inner">
+    <span class="tag">A virada de chave</span>
+    <div class="divider"></div>
+    <h2>Redes sociais não são custo. São o canal de vendas que mais cresce no Brasil.</h2>
+    <p class="intro">Antes de decidir qualquer coisa, olha esses números. Não são achismo, são dados reais e recentes do mercado brasileiro.</p>
+    <div class="data-grid">
+      <div class="data-card">
+        <span class="data-num">150mi</span>
+        <p class="data-label">de brasileiros ativos nas redes sociais em 2026</p>
+        <span class="data-source">We Are Social, 2026</span>
+      </div>
+      <div class="data-card">
+        <span class="data-num">60%</span>
+        <p class="data-label">dos brasileiros descobriram um produto ou serviço pelas redes em 2025</p>
+        <span class="data-source">Publya, 2025</span>
+      </div>
+      <div class="data-card">
+        <span class="data-num">70%</span>
+        <p class="data-label">das empresas de comércio e serviço usam redes sociais como canal principal de vendas</p>
+        <span class="data-source">Zoho, 2025</span>
+      </div>
+      <div class="data-card">
+        <span class="data-num">136mi</span>
+        <p class="data-label">de consumidores online no Brasil, com gasto anual de 35 bilhões de dólares</p>
+        <span class="data-source">We Are Social, 2026</span>
+      </div>
+    </div>
+    <div class="belief-text">
+      <p>O problema nunca foi a ferramenta. <strong>O problema é não saber usar a ferramenta do jeito certo.</strong> Negócio que aparece com consistência, com conteúdo que faz sentido para o público certo, vira referência e atrai cliente. Não é teoria, é o que os dados mostram todo ano, e cada vez mais forte. A boa notícia é que você não precisa aprender a fazer isso sozinho, nem contratar uma equipe interna. <strong>É exatamente isso que a JB faz por você, do início ao fim, todo mês.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <span class="tag">Como funciona</span>
+  <div class="divider"></div>
+  <h2>A gente tira a operação das suas costas. Você só aparece.</h2>
+  <p class="intro">Você não precisa saber de estratégia, edição, copywriting ou algoritmo. A gente cuida de tudo isso, do começo ao fim, todo mês.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3>Diagnóstico</h3>
+      <p>Entende o seu negócio, público e o que faz sentido comunicar.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3>Linha editorial</h3>
+      <p>Estratégia de conteúdo feita para atrair o cliente certo para você.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3>Criação completa</h3>
+      <p>Copy, design e edição de vídeo, tudo alinhado com a sua identidade.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <h3>Publicação</h3>
+      <p>Programação no Instagram e TikTok nos melhores horários.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">05</span>
+      <h3>Gestão no Notion</h3>
+      <p>Tudo organizado e visível para você acompanhar em tempo real.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plans">
+  <span class="tag">Planos</span>
+  <div class="divider"></div>
+  <h2>Escolha o que faz sentido para o seu momento agora.</h2>
+  <p class="intro">Sem contrato de fidelidade, sem taxa de setup. Você começa, vê o resultado e decide se continua.</p>
+  <div class="plans-grid">
+    <div class="plan">
+      <span class="plan-label">Essencial</span>
+      <p class="plan-name">Plano Essencial</p>
+      <p class="plan-price">R$ 1.800 <span>/mês</span></p>
+      <p class="plan-setup">Setup incluso na primeira mensalidade</p>
+      <div class="plan-line"></div>
+      <div class="plan-item"><div class="dot"></div><p>8 posts por mês, feed, reels e vídeos</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Copy, design e edição de vídeo</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Programação no Instagram e TikTok</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Diagnóstico e linha editorial</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Gestão completa no Notion</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Relatório mensal de desempenho</p></div>
+    </div>
+    <div class="plan top">
+      <span class="plan-label">Mais completo</span>
+      <p class="plan-name">Plano Completo</p>
+      <p class="plan-price">R$ 2.500 <span>/mês</span></p>
+      <p class="plan-setup">Setup incluso na primeira mensalidade</p>
+      <div class="plan-line"></div>
+      <div class="plan-item"><div class="dot"></div><p>12 posts por mês, feed, reels e vídeos</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Copy, design e edição de vídeo</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Programação no Instagram e TikTok</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Diagnóstico e linha editorial</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Gestão completa no Notion</p></div>
+      <div class="plan-item"><div class="dot"></div><p>Reunião mensal de estratégia, presencial ou online</p></div>
+    </div>
+  </div>
+  <div class="discount">Paga adiantado? Você tem <strong>5% de desconto</strong> em qualquer plano.</div>
+</section>
+
+<section class="cta-final">
+  <span class="tag">Próximo passo</span>
+  <div class="divider"></div>
+  <h2>Pronto para parar de perder clientes para quem aparece mais?</h2>
+  <p>Manda uma mensagem agora. Sem compromisso, é só uma conversa para entender se faz sentido para o seu negócio.</p>
+  <a href="https://wa.me/5588921823806?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20gest%C3%A3o%20de%20redes%20sociais" class="btn">Falar pelo WhatsApp</a>
+  <p class="cta-note">Resposta em até 24h, atendimento direto e personalizado</p>
+</section>
+
+<footer>
+  <p>JB Consultoria & Social Media · @biancaf.sm</p>
+</footer>
+
+</body>
+</html>
